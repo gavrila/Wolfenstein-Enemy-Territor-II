@@ -24,7 +24,7 @@ These three AI-generated mockups illustrate the proposed look of the game. The c
 
 ## Map and interface concepts
 
-These AI-generated mockups explore two missions and the multiplayer scoreboard.
+These AI-generated mockups explore two missions, the multiplayer scoreboard and the post-match report.
 
 ### Fog Harbor — escort the gold
 
@@ -37,6 +37,10 @@ These AI-generated mockups explore two missions and the multiplayer scoreboard.
 ### Fog Harbor — scoreboard
 
 ![A six versus six scoreboard with player classes, kills, deaths, XP and ping](docs/concepts/Scoreboard.png)
+
+### After Action Report
+
+![Victory at Palm Springs Outpost with mission time and XP earned for combat, teamwork and objectives](docs/concepts/AfterActionReport.png)
 
 ## Planned first match
 
