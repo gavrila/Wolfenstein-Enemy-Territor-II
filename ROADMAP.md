@@ -2,7 +2,7 @@
 
 **Current milestone — 0.1.0.** The next step is to verify the Windows toolchain and compile FrontEditor. Follow the [build guide](BUILD.md). Check off gameplay features after they pass the [acceptance tests](PLAN.md).
 
-**First playable match** — Verify Unreal Engine, compile the project, test movement, connect two players to one server and build a playable [Switch 17](MAPS.md#switch-17) blockout. Dedicated server testing starts in 0.1.0 and continues throughout development.
+**First playable match** — Verify Unreal Engine, compile the project, test movement, connect two players to one server and validate [Gold Rush](MAPS.md#gold-rush) as the first import test. Dedicated server testing starts in 0.1.0 and continues throughout development.
 
 ## 0.1.0 — Project setup and first build
 
@@ -70,29 +70,16 @@
 - [ ] Anti-cheat checks
 - [ ] Automatic map and mod downloads
 
-## 0.6.0 — Switch 17
+## 0.6.0 — Classic maps
 
-- [ ] Build terrain, buildings and warehouses
-- [ ] Lay tracks and place the train and railcars
-- [ ] Connect the viaduct and tunnel routes
-- [ ] Add Allied, Axis and forward spawns
-- [ ] Add a command post and destructible objectives
-- [ ] Implement the track switch and railcar escort
-- [ ] Add lighting and atmospheric effects
-- [ ] Profile frame times and playtest team balance
+Limit the rotation to the [six original maps](MAPS.md). Check each map after geometry, collision, spawn points, objectives and round outcomes pass multiplayer tests.
 
-### Proposed map rotation
-
-| Order | Original map | Gameplay reference |
-|---|---|---|
-| 1 | Switch 17 | Supply Depot |
-| 2 | Fog Harbor | Gold Rush |
-| 3 | Palm Springs Outpost | Oasis |
-| 4 | Carpathian Echo | Radar |
-| 5 | Salt Point Lighthouse | Battery |
-| 6 | Frozen Crossing | Fueldump |
-| 7 | Black Coast | Beach |
-| 8 | Iron Fortress | Assault |
+- [ ] Gold Rush
+- [ ] Siwa Oasis
+- [ ] Seawall Battery
+- [ ] Würzburg Radar
+- [ ] Rail Gun
+- [ ] Fuel Dump
 
 ## 0.7.0 — Interface
 

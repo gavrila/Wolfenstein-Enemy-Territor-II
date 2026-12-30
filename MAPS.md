@@ -1,31 +1,20 @@
-# Map concepts and references
+# Classic map rotation
 
-[Wolffiles](https://wolffiles.de/index.php?news-873) describes how Chubb’s team chose Supply Depot for its alpha. The maps below draw on familiar objective types. Each has its own layout, routes and objectives. We do not import BSP files, PK3 archives or game assets.
+Only the six maps from the original Wolfenstein: Enemy Territory release are in scope. Community maps, alternate layouts and earlier concept maps are excluded. The development arena is for testing only.
 
-| Priority | Map | Gameplay reference | Team decision |
-|---|---|---|---|
-| 1 | Switch 17 | Supply Depot — staged assault | Which track should the railcar take? |
-| 2 | Fog Harbor | Gold Rush — escort | Repair the tugboat or open the lock for a shortcut? |
-| 3 | Palm Springs Outpost | Oasis — assault | Cross the water or climb through the village to reach the relay? |
-| 4 | Carpathian Echo | Radar — intelligence retrieval | Split up to capture both stations or take them one at a time? |
-| 5 | Salt Point Lighthouse | Battery — coastal assault | Cut power to the searchlights at the cost of disabling the elevator? |
+| Campaign | Map | BSP filename |
+|---|---|---|
+| North Africa | Siwa Oasis | oasis.bsp |
+| North Africa | Seawall Battery | battery.bsp |
+| North Africa | Gold Rush | goldrush.bsp |
+| Central Europe | Würzburg Radar | radar.bsp |
+| Central Europe | Rail Gun | railgun.bsp |
+| Central Europe | Fuel Dump | fueldump.bsp |
 
-## Switch 17
+## Gold Rush
 
-The prototype takes place in a fictional mountain rail depot. The initial round limit is 12 minutes.
+First proposed import test. Verify the local BSP header, geometry scale and collision before testing spawn points and objectives. No classic level has been imported into Unreal yet.
 
-```
-                 Quarry ── Footbridge ── Signal tower
-                /                             |
-Attack spawn ─ Yard ─ Workshop ─ Railcar ─ Switch ─┬─ Viaduct ─ North exit
-                \               /                 └─ Tunnel ── South exit
-                 Drainage canal                         |
-                                                  Defense spawn
-```
+## Source files
 
-1. Engineers repair the workshop generator to unlock a forward spawn. The drainage canal leads behind the workshop.
-2. An attacker selects a track from the tower. The signal shows both teams the route using shape and color. The choice locks when the railcar crosses the switch.
-3. The railcar moves when at least one attacker and no defenders are within 6 meters. The viaduct is short and exposed. The longer tunnel has two side alcoves.
-4. Attackers win when the railcar leaves the depot. Defenders win if time expires while it is still inside.
-
-During the first 10 matches, record time to first contact, phase durations and route choices. If teams consistently avoid one route, check sightlines and distances from spawn first.
+The supplied pak1.pk3 and pak2.pk3 contain scripts for all six IDs. The latter also contains Last Man Standing scripts. Neither provides BSP geometry. For comparison, see the [ET: Legacy map scripts](https://github.com/etlegacy/etlegacy/tree/master/etmain/maps). Keep original game files and derived assets outside the public repository.

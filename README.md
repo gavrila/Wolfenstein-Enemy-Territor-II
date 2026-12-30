@@ -4,7 +4,13 @@ An independent, unofficial World War II multiplayer FPS prototype built with C++
 
 **Alpha 0.1 is in development.** The source includes a simple test arena, team assignment, server-side hit detection and wave respawns. The standalone rules tests have passed. Unreal builds and network play still need verification. No executable is available yet.
 
-[Build and test](BUILD.md) · [Roadmap](ROADMAP.md) · [Acceptance tests](PLAN.md) · [Map concepts](MAPS.md)
+[Build and test](BUILD.md) · [Roadmap](ROADMAP.md) · [Acceptance tests](PLAN.md) · [Classic maps](MAPS.md)
+
+## Classic maps
+
+The [planned rotation](MAPS.md) includes only Siwa Oasis, Seawall Battery, Gold Rush, Würzburg Radar, Rail Gun and Fuel Dump. Gold Rush is the first proposed import test. None of these levels is playable in the prototype yet.
+
+The galleries below preserve earlier visual studies. Their fictional locations are outside the rotation.
 
 ## Switch 17 concept art
 
@@ -42,10 +48,6 @@ These AI-generated mockups explore two missions, the multiplayer scoreboard and 
 
 ![Victory at Palm Springs Outpost with mission time and XP earned for combat, teamwork and objectives](docs/concepts/AfterActionReport.png)
 
-## Planned first match
-
-In [Switch 17](MAPS.md#switch-17), attackers must escort a railcar carrying radio equipment out of a mountain depot. They can take the exposed viaduct or the longer tunnel. A signal reveals their choice to the defenders, who can reposition before the railcar reaches the junction. The first 6v6 playtest will measure how often teams choose each route and how they adapt.
-
 ## Alpha 0.1 platforms
 
 Dedicated servers on both platforms come first. We plan to ship four separate packages.
@@ -59,4 +61,4 @@ Players on both systems should be able to join the same match on either host. Se
 
 ## Project identity
 
-This is a working title. Before releasing the game, we will choose an original name or obtain permission to use the current one. We write our own code and design original environments, characters, interfaces, sounds and materials.
+This is a working title. Before releasing the game, we will choose an original name or obtain permission to use the current one. Original game assets are excluded from this repository.

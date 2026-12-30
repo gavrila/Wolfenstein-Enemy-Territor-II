@@ -1,6 +1,6 @@
 # Development plan
 
-[ET: Legacy](https://github.com/etlegacy/etlegacy) and its [documentation](https://etlegacy.readthedocs.io/) guide feature planning. Compatibility with existing servers, mods and maps is outside the current scope.
+[ET: Legacy](https://github.com/etlegacy/etlegacy) and its [documentation](https://etlegacy.readthedocs.io/) guide feature planning. Compatibility with existing servers and mods is outside the current scope.
 
 See the [roadmap](ROADMAP.md) for the feature checklist.
 
@@ -11,7 +11,7 @@ See the [roadmap](ROADMAP.md) for the feature checklist.
 | 0.3.0 | Check hit zones, reloads and ammunition after switching weapons. |
 | 0.4.0 | Test each role, including repairs, revives and class equipment restrictions. |
 | 0.5.0 | Complete the server matrix below. Test voting, spectators and team balance. Measure server load before evaluating 32v32. |
-| 0.6.0 | Test both Switch 17 routes, contested movement and timeout victories. Swap sides and compare times. |
+| 0.6.0 | Test collision, spawns, objectives and timeout victories on each of the six classic maps. Swap sides and compare times. |
 | 0.7.0 | Verify that opponents cannot see private markers. Check HUD scaling and scoreboard accuracy. |
 | 0.8.0 | Play both sides, test ties and progression resets, and replay a recorded match. |
 | 0.9.0 | Compare readability and frame times on NVIDIA, AMD and Intel systems at 1080p and 1440p. |
