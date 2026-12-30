@@ -6,6 +6,22 @@ An independent, unofficial World War II multiplayer FPS prototype built with C++
 
 [Build and test](BUILD.md) · [Development plan](PLAN.md) · [Map concepts](MAPS.md)
 
+## Switch 17 concept art
+
+These three AI-generated mockups illustrate the proposed look of the game. The current prototype uses a simple test arena.
+
+### Main menu
+
+![A radio operator at the mountain depot beside the main menu, with Deploy highlighted](docs/concepts/Menu.png)
+
+### Limbo — deployment and loadout
+
+![An engineer beside a tactical map showing spawn points, the viaduct and the tunnel, with equipment choices on the right](docs/concepts/Limbo.png)
+
+### Gameplay — escort the railcar
+
+![First-person view of a teammate advancing along the tracks toward the railcar and signal tower](docs/concepts/Gameplay.png)
+
 ## Planned first match
 
 In [Switch 17](MAPS.md#switch-17), attackers must escort a railcar carrying radio equipment out of a mountain depot. They can take the exposed viaduct or the longer tunnel. A signal reveals their choice to the defenders, who can reposition before the railcar reaches the junction. The first 6v6 playtest will measure how often teams choose each route and how they adapt.
