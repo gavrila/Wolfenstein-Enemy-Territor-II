@@ -4,7 +4,7 @@ An independent, unofficial World War II multiplayer FPS prototype built with C++
 
 **Alpha 0.1 is in development.** The source includes a simple test arena, team assignment, server-side hit detection and wave respawns. The standalone rules tests have passed. Unreal builds and network play still need verification. No executable is available yet.
 
-[Build and test](BUILD.md) · [Development plan](PLAN.md) · [Map concepts](MAPS.md)
+[Build and test](BUILD.md) · [Roadmap](ROADMAP.md) · [Acceptance tests](PLAN.md) · [Map concepts](MAPS.md)
 
 ## Switch 17 concept art
 

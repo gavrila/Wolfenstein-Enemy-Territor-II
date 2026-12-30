@@ -2,14 +2,20 @@
 
 [ET: Legacy](https://github.com/etlegacy/etlegacy) and its [documentation](https://etlegacy.readthedocs.io/) guide feature planning. Compatibility with existing servers, mods and maps is outside the current scope.
 
-| Milestone | Planned features | Acceptance test |
-|---|---|---|
-| 0.1 | Dedicated server, two teams, sprint, air control, one weapon and wave respawns | Verify that the server resolves hits and both clients agree on game state after elimination and reconnection. |
-| 0.2 | Switch 17 blockout, engineer, medic, repairs and revives | Test both routes, contested movement and timeout victories. Swap sides and compare times. |
-| 0.3 | Soldier, support, scout, ammunition, markers, tactical map and quick chat | Check that every role contributes to at least one phase and opponents cannot see private markers. |
-| 0.4 | Stopwatch mode, campaigns, experience, voting, spectators and server browser | Play both sides, test ties and verify progression resets. |
-| 0.5 | PBR materials, optional dynamic lighting, spatial audio, scalable HUD and competitive preset | Compare readability and frame times on NVIDIA, AMD and Intel systems at 1080p and 1440p. |
-| Later | 16v16, bots, mapping tools, mods and replays | Measure server load before evaluating 32v32. |
+See the [roadmap](ROADMAP.md) for the feature checklist.
+
+| Milestone | Acceptance test |
+|---|---|
+| 0.1.0 | Start the editor and arena. Verify server hit decisions and matching scores after elimination and reconnection. |
+| 0.2.0 | Compare movement and collision on both clients while jumping, changing stance and climbing. |
+| 0.3.0 | Check hit zones, reloads and ammunition after switching weapons. |
+| 0.4.0 | Test each role, including repairs, revives and class equipment restrictions. |
+| 0.5.0 | Complete the server matrix below. Test voting, spectators and team balance. Measure server load before evaluating 32v32. |
+| 0.6.0 | Test both Switch 17 routes, contested movement and timeout victories. Swap sides and compare times. |
+| 0.7.0 | Verify that opponents cannot see private markers. Check HUD scaling and scoreboard accuracy. |
+| 0.8.0 | Play both sides, test ties and progression resets, and replay a recorded match. |
+| 0.9.0 | Compare readability and frame times on NVIDIA, AMD and Intel systems at 1080p and 1440p. |
+| 1.0.0 | Install each package on a clean host, apply an update and join a match. |
 
 Test DirectX 12 on Windows and Vulkan on Linux. Publish frame rates with hardware specifications, driver version, settings and player count.
 

@@ -6,8 +6,9 @@
 |---|---|---|---|
 | 1 | Switch 17 | Supply Depot — staged assault | Which track should the railcar take? |
 | 2 | Fog Harbor | Gold Rush — escort | Repair the tugboat or open the lock for a shortcut? |
-| 3 | Carpathian Echo | Radar — intelligence retrieval | Split up to capture both stations or take them one at a time? |
-| 4 | Salt Point Lighthouse | Battery — coastal assault | Cut power to the searchlights at the cost of disabling the elevator? |
+| 3 | Palm Springs Outpost | Oasis — assault | Cross the water or climb through the village to reach the relay? |
+| 4 | Carpathian Echo | Radar — intelligence retrieval | Split up to capture both stations or take them one at a time? |
+| 5 | Salt Point Lighthouse | Battery — coastal assault | Cut power to the searchlights at the cost of disabling the elevator? |
 
 ## Switch 17
 
