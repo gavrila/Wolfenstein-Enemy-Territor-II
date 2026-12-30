@@ -12,3 +12,19 @@
 | Ulterior | 16 contra 16, boți, instrumente pentru hărți, moduri și reluări | Testăm încărcarea serverului înainte să evaluăm 32 contra 32. |
 
 Windows cu DirectX 12 și Linux cu Vulkan sunt ținte de testare. Publicăm valori FPS doar împreună cu configurația, versiunea driverului, setările și numărul de jucători.
+
+## Servere dedicate
+
+Pentru Alpha 0.1 vom testa mai întâi serverele Linux și Windows. Fiecare va rula independent de client, fără placă video dedicată. Ambele vor folosi același format de configurare pentru hartă, port, limita de jucători și durata rundei.
+
+### Teste de acceptare pentru fiecare gazdă
+
+1. Pornim serverul din linia de comandă pe o mașină fără client instalat. Verificăm în jurnal harta, portul și versiunea protocolului.
+2. Conectăm simultan un client Linux și unul Windows. Fiecare intră în altă echipă. Verificăm pe ambii clienți scorul, eliminările și reaparițiile.
+3. Deconectăm și reconectăm câte un client. Verificăm că meciul continuă și că locurile eliberate pot fi refolosite.
+4. Încheiem o rundă, oprim controlat serverul și îl repornim cu aceeași configurație. Verificăm că acceptă din nou conexiuni.
+
+| Gazdă | Client Linux | Client Windows | Meci mixt |
+|---|---|---|---|
+| Linux | Netestat | Netestat | Netestat |
+| Windows | Netestat | Netestat | Netestat |
