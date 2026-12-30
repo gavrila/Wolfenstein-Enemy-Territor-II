@@ -22,6 +22,22 @@ These three AI-generated mockups illustrate the proposed look of the game. The c
 
 ![First-person view of a teammate advancing along the tracks toward the railcar and signal tower](docs/concepts/Gameplay.png)
 
+## Map and interface concepts
+
+These AI-generated mockups explore two missions and the multiplayer scoreboard.
+
+### Fog Harbor — escort the gold
+
+![A squad escorts a truck loaded with gold across the harbor bridge](docs/concepts/FogHarbor.png)
+
+### Palm Springs Outpost — disable the relay
+
+![Two soldiers wade across an oasis toward the radio towers above the village](docs/concepts/PalmSpringsOutpost.png)
+
+### Fog Harbor — scoreboard
+
+![A six versus six scoreboard with player classes, kills, deaths, XP and ping](docs/concepts/Scoreboard.png)
+
 ## Planned first match
 
 In [Switch 17](MAPS.md#switch-17), attackers must escort a railcar carrying radio equipment out of a mountain depot. They can take the exposed viaduct or the longer tunnel. A signal reveals their choice to the defenders, who can reposition before the railcar reaches the junction. The first 6v6 playtest will measure how often teams choose each route and how they adapt.
