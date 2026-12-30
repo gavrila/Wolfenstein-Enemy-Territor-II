@@ -1,30 +1,30 @@
-# Plan de dezvoltare
+# Development plan
 
-[ET: Legacy](https://github.com/etlegacy/etlegacy) și [documentația proiectului](https://etlegacy.readthedocs.io/) sunt repere pentru funcționalități. Nu presupunem compatibilitate cu serverele, modurile sau hărțile existente.
+[ET: Legacy](https://github.com/etlegacy/etlegacy) and its [documentation](https://etlegacy.readthedocs.io/) guide feature planning. Compatibility with existing servers, mods and maps is outside the current scope.
 
-| Etapă | Ce construim | Cum verificăm |
+| Milestone | Planned features | Acceptance test |
 |---|---|---|
-| 0.1 | Server dedicat, două echipe, sprint, sărituri cu control în aer, o armă, reapariții în valuri | Doi clienți văd aceeași stare după eliminare și reconectare. Serverul decide loviturile. |
-| 0.2 | Macazul 17 din forme simple, genist și medic, reparații și reanimare | Jucăm ambele trasee, testăm blocarea vagonului și victoria la timp. Schimbăm echipele și comparăm timpii. |
-| 0.3 | Soldat, specialist în sprijin, cercetaș, muniție, marcaje, hartă tactică, mesaje rapide | Fiecare rol poate ajuta echipa la cel puțin o fază. Marcajele private rămân ascunse adversarilor. |
-| 0.4 | Mod cronometru, campanii, experiență, vot, spectator, listă de servere și administrare | Două echipe joacă tur și retur. Verificăm egalitatea și resetarea progresului. |
-| 0.5 | Materiale PBR, lumină dinamică opțională, sunet spațial, HUD scalabil, profil competitiv | Comparăm lizibilitatea și timpii de cadru pe NVIDIA, AMD și Intel la 1080p și 1440p. |
-| Ulterior | 16 contra 16, boți, instrumente pentru hărți, moduri și reluări | Testăm încărcarea serverului înainte să evaluăm 32 contra 32. |
+| 0.1 | Dedicated server, two teams, sprint, air control, one weapon and wave respawns | Verify that the server resolves hits and both clients agree on game state after elimination and reconnection. |
+| 0.2 | Switch 17 blockout, engineer, medic, repairs and revives | Test both routes, contested movement and timeout victories. Swap sides and compare times. |
+| 0.3 | Soldier, support, scout, ammunition, markers, tactical map and quick chat | Check that every role contributes to at least one phase and opponents cannot see private markers. |
+| 0.4 | Stopwatch mode, campaigns, experience, voting, spectators and server browser | Play both sides, test ties and verify progression resets. |
+| 0.5 | PBR materials, optional dynamic lighting, spatial audio, scalable HUD and competitive preset | Compare readability and frame times on NVIDIA, AMD and Intel systems at 1080p and 1440p. |
+| Later | 16v16, bots, mapping tools, mods and replays | Measure server load before evaluating 32v32. |
 
-Windows cu DirectX 12 și Linux cu Vulkan sunt ținte de testare. Publicăm valori FPS doar împreună cu configurația, versiunea driverului, setările și numărul de jucători.
+Test DirectX 12 on Windows and Vulkan on Linux. Publish frame rates with hardware specifications, driver version, settings and player count.
 
-## Servere dedicate
+## Dedicated servers
 
-Pentru Alpha 0.1 vom testa mai întâi serverele Linux și Windows. Fiecare va rula independent de client, fără placă video dedicată. Ambele vor folosi același format de configurare pentru hartă, port, limita de jucători și durata rundei.
+Alpha 0.1 prioritizes Linux and Windows hosts. Each server should run independently of the client without a dedicated GPU. Both should use the same configuration format for map, port, player limit and round duration.
 
-### Teste de acceptare pentru fiecare gazdă
+### Acceptance tests for each host
 
-1. Pornim serverul din linia de comandă pe o mașină fără client instalat. Verificăm în jurnal harta, portul și versiunea protocolului.
-2. Conectăm simultan un client Linux și unul Windows. Fiecare intră în altă echipă. Verificăm pe ambii clienți scorul, eliminările și reaparițiile.
-3. Deconectăm și reconectăm câte un client. Verificăm că meciul continuă și că locurile eliberate pot fi refolosite.
-4. Încheiem o rundă, oprim controlat serverul și îl repornim cu aceeași configurație. Verificăm că acceptă din nou conexiuni.
+1. Start the server from the command line on a machine without the client. Verify the map, port and protocol version in the log.
+2. Connect one Linux client and one Windows client simultaneously. Join opposite teams and compare scores, eliminations and respawns.
+3. Disconnect and reconnect each client in turn. Verify that the match continues and new players can use vacant slots.
+4. Finish a round, shut down cleanly and restart with the same configuration. Verify that the server accepts new connections.
 
-| Gazdă | Client Linux | Client Windows | Meci mixt |
+| Host | Linux client | Windows client | Mixed match |
 |---|---|---|---|
-| Linux | Netestat | Netestat | Netestat |
-| Windows | Netestat | Netestat | Netestat |
+| Linux | Untested | Untested | Untested |
+| Windows | Untested | Untested | Untested |

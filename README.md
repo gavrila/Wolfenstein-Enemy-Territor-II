@@ -1,22 +1,26 @@
 # Wolfenstein: Enemy Territor II
 
-Titlu de lucru pentru un FPS independent, neoficial, cu obiective de echipă în al Doilea Război Mondial. Înainte de publicare alegem o marcă originală sau obținem acordul pentru nume.
+An independent, unofficial World War II multiplayer FPS prototype built with C++ and Unreal Engine 5.5. Teams fight over objectives that change the routes available to both sides.
 
-**Stadiu** — prototip C++ pentru UE 5.5 în curs de dezvoltare. [Compilare și testare](BUILD.md). Nu există încă un executabil. Scriem codul de la zero și creăm geometrie, personaje, interfață, sunete și materiale proprii.
+**Alpha 0.1 is in development.** The source includes a simple test arena, team assignment, server-side hit detection and wave respawns. The standalone rules tests have passed. Unreal builds and network play still need verification. No executable is available yet.
 
-## Primul meci
+[Build and test](BUILD.md) · [Development plan](PLAN.md) · [Map concepts](MAPS.md)
 
-În [Macazul 17](HARTI.md), atacatorii aleg pe ce linie evacuează un vagon cu echipamente radio. Apărătorii văd schimbarea la semafor și pot muta apărarea. Testăm mai întâi 6 contra 6 pentru a vedea dacă alegerea traseului schimbă efectiv tactica.
+## Planned first match
 
-[Funcționalități și criterii de testare](PLAN.md) · [Hărți și surse](HARTI.md)
+In [Switch 17](MAPS.md#switch-17), attackers must escort a railcar carrying radio equipment out of a mountain depot. They can take the exposed viaduct or the longer tunnel. A signal reveals their choice to the defenders, who can reposition before the railcar reaches the junction. The first 6v6 playtest will measure how often teams choose each route and how they adapt.
 
-## Platforme pentru Alpha 0.1
+## Alpha 0.1 platforms
 
-Prioritatea este serverul dedicat pe ambele sisteme. Planificăm patru pachete separate.
+Dedicated servers on both platforms come first. We plan to ship four separate packages.
 
-| Sistem | Client de joc | Server dedicat |
+| Platform | Game client | Dedicated server |
 |---|---|---|
-| Linux | Vulkan | Fără interfață grafică, administrabil prin terminal |
-| Windows | DirectX 12 | Fără interfață grafică, administrabil prin PowerShell |
+| Linux | Vulkan | Headless, managed from the terminal |
+| Windows | DirectX 12 | Headless, managed from PowerShell |
 
-Jucătorii de pe ambele platforme vor putea participa la același meci indiferent de sistemul gazdei. Vezi [testele de compatibilitate propuse](PLAN.md#servere-dedicate).
+Players on both systems should be able to join the same match on either host. See the [compatibility tests](PLAN.md#dedicated-servers).
+
+## Project identity
+
+This is a working title. Before releasing the game, we will choose an original name or obtain permission to use the current one. We write our own code and design original environments, characters, interfaces, sounds and materials.

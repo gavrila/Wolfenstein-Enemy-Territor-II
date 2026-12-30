@@ -1,23 +1,23 @@
-# Alpha 0.1 în lucru
+# Build and test Alpha 0.1
 
-Proiectul Front folosește Unreal Engine 5.5. Codul motorului se obține separat. Pentru a juca un pachet compilat nu este necesar editorul. Momentan sunt disponibile doar sursele proiectului.
+Front targets Unreal Engine 5.5. Obtain the engine separately. Players will only need a packaged client once one is available. The project currently ships as source only.
 
-## Test rapid fără motor
+## Test the rules without Unreal Engine
 
-Din rădăcina proiectului, pe Linux, rulează `g++ -std=c++17 Tests/Rules.cpp -o /tmp/front-test && /tmp/front-test`. Codul de ieșire 0 confirmă testele pentru echipe, daune și valuri. Acest test nu pornește rețeaua Unreal.
+From the repository root on Linux, run `g++ -std=c++17 Tests/Rules.cpp -o /tmp/front-test && /tmp/front-test`. Exit code 0 means the team assignment, damage and respawn wave tests passed. This test does not exercise Unreal networking.
 
-## Pregătirea motorului pentru dezvoltare
+## Prepare the engine
 
-Pentru serverul dedicat folosim [UE din surse](https://dev.epicgames.com/documentation/en-us/unreal-engine/downloading-source-code-in-unreal-engine) și [ghidul Epic pentru servere](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine). Alege aceeași revizie 5.5 pe ambele sisteme. Rezervă câteva sute de GB pe SSD pentru motor, compilare și cache. Volumul depinde de configurație.
+Use the same UE 5.5 revision on both platforms. Follow Epic’s guides to [download the engine source](https://dev.epicgames.com/documentation/en-us/unreal-engine/downloading-source-code-in-unreal-engine) and [build dedicated servers](https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine). Allow several hundred GB of SSD space for source, builds and caches, depending on configuration.
 
-- Windows x64 — Visual Studio 2022 cu Game development with C++, MSVC și Windows SDK. Din directorul motorului rulează Setup.bat și GenerateProjectFiles.bat. Compilează UE5 în Development Editor / Win64.
-- Linux x86_64 — rulează ./Setup.sh, ./GenerateProjectFiles.sh și make UnrealEditor în directorul motorului.
+- **Windows x64** — Install Visual Studio 2022 with Game development with C++, MSVC and the Windows SDK. Run Setup.bat and GenerateProjectFiles.bat from the engine directory. Build UE5 using Development Editor / Win64.
+- **Linux x86_64** — Run `./Setup.sh`, `./GenerateProjectFiles.sh` and `make UnrealEditor` from the engine directory.
 
-## Test în editor
+## Test in the editor
 
-După compilarea motorului setează UE_ROOT la directorul care conține Engine. Rulează din directorul cu Front.uproject.
+Set UE_ROOT to the directory containing Engine. Run the following commands from the directory containing Front.uproject.
 
-PowerShell pe Windows
+### Windows PowerShell
 
 ```powershell
 $project = (Resolve-Path .\Front.uproject).Path
@@ -25,18 +25,18 @@ $project = (Resolve-Path .\Front.uproject).Path
 & "$env:UE_ROOT\Engine\Binaries\Win64\UnrealEditor.exe" $project /Engine/Maps/Entry
 ```
 
-Linux
+### Linux
 
 ```bash
 "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" FrontEditor Linux Development -Project="$PWD/Front.uproject"
 "$UE_ROOT/Engine/Binaries/Linux/UnrealEditor" "$PWD/Front.uproject" /Engine/Maps/Entry
 ```
 
-În meniul Play alege Play As Client, 2 jucători și New Editor Window. Verifică dacă apar echipe diferite în HUD. Folosește WASD, mouse, Space și clic stânga. Jucătorii sunt cilindri într-o arenă generată din primitive. Patru lovituri valide elimină un adversar. Verifică scorul și reapariția la următorul multiplu de 8 secunde din timpul serverului.
+In the Play menu, select Play As Client, two players and New Editor Window. Check that the HUD shows different teams. Move with WASD, aim with the mouse, jump with Space and fire with the left mouse button. Cylinders represent players in a simple test arena. Four valid hits should eliminate an opponent. Check the score and verify that the player respawns at the next eight-second boundary on the server clock.
 
-## Pachete dedicate de dezvoltare
+## Package development builds
 
-Pe Windows, în PowerShell
+### Windows PowerShell
 
 ```powershell
 $uat = "$env:UE_ROOT\Engine\Build\BatchFiles\RunUAT.bat"
@@ -44,7 +44,7 @@ $uat = "$env:UE_ROOT\Engine\Build\BatchFiles\RunUAT.bat"
 & $uat BuildCookRun "-project=$PWD\Front.uproject" -client -platform=Win64 -clientconfig=Development -build -cook -stage -pak -archive "-archivedirectory=$PWD\Saved\Client"
 ```
 
-Pe Linux
+### Linux
 
 ```bash
 uat="$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh"
@@ -52,4 +52,6 @@ uat="$UE_ROOT/Engine/Build/BatchFiles/RunUAT.sh"
 "$uat" BuildCookRun -project="$PWD/Front.uproject" -client -platform=Linux -clientconfig=Development -build -cook -stage -pak -archive -archivedirectory="$PWD/Saved/Client"
 ```
 
-Pornește FrontServer.exe sau ./FrontServer.sh cu argumentele `/Engine/Maps/Entry -port=7777 -log`. Lansează FrontClient.exe sau ./FrontClient.sh cu `127.0.0.1:7777 -log` pe aceeași mașină. Pentru test în LAN înlocuiește 127.0.0.1 cu adresa gazdei și permite UDP 7777 în rețeaua de test. Repetă [matricea de teste](PLAN.md#servere-dedicate) pentru fiecare gazdă. Compilarea UE și testele de rețea sunt încă neverificate.
+## Connect to a server
+
+Launch FrontServer.exe or ./FrontServer.sh with `/Engine/Maps/Entry -port=7777 -log`. On the same machine, launch FrontClient.exe or ./FrontClient.sh with `127.0.0.1:7777 -log`. For LAN testing, replace 127.0.0.1 with the host address and allow UDP port 7777 on the test network. Repeat the [compatibility tests](PLAN.md#dedicated-servers) for each host. Engine builds and networking remain unverified.
