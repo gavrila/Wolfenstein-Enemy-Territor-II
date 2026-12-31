@@ -15,7 +15,7 @@ class AFrontState : public APlayerState
 public:
     UPROPERTY(Replicated)
     int32 Side = 0;
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
 };
 
 UCLASS()
@@ -34,9 +34,11 @@ class AFrontPawn : public ACharacter
     GENERATED_BODY()
 public:
     AFrontPawn();
+    virtual void BeginPlay() override;
+    void CheckNetworkTest();
     UPROPERTY(Replicated)
     int32 HP = 100;
-    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const override;
+    virtual void GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const override;
     virtual void SetupPlayerInputComponent(UInputComponent* Input) override;
 private:
     void Forward(float Amount);
@@ -44,6 +46,9 @@ private:
     UFUNCTION(Server, Unreliable)
     void Fire();
     double ReadyAt = 0;
+#if WITH_EDITOR
+    int32 TestShots = 0;
+#endif
 };
 
 UCLASS()

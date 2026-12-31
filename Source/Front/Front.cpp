@@ -1,5 +1,9 @@
 #include "Front.h"
 #include "FrontRules.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
+#include "Modules/ModuleManager.h"
+#include "CollisionQueryParams.h"
 #include "Camera/CameraComponent.h"
 #include "Components/InputComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -66,27 +70,36 @@ AFrontMode::AFrontMode()
     HUDClass = AFrontHUD::StaticClass();
 }
 
-void AFrontMode::PostLogin(APlayerController* Player)
+static void AssignFrontTeam(AController* Player)
 {
+    auto* State = Player ? Player->GetPlayerState<AFrontState>() : nullptr;
+    if (!State || State->Side) return;
     int A=0, B=0;
-    for (auto* Other : TActorRange<AFrontState>(GetWorld()))
+    for (auto* Other : TActorRange<AFrontState>(Player->GetWorld()))
     {
         A += Other->Side == 1;
         B += Other->Side == 2;
     }
-    auto* State = Player->GetPlayerState<AFrontState>();
+
     State->Side = FrontRules::Team(A,B);
     UE_LOG(LogTemp, Display, TEXT("Front joined team %d"), State->Side);
+}
+
+void AFrontMode::PostLogin(APlayerController* Player)
+{
+    AssignFrontTeam(Player);
     Super::PostLogin(Player);
 }
 
 AActor* AFrontMode::ChoosePlayerStart_Implementation(AController* Player)
 {
     auto* State = Player ? Player->GetPlayerState<AFrontState>() : nullptr;
+    // Unreal can select the initial start before PostLogin.
+    AssignFrontTeam(Player);
     for (auto* Start : TActorRange<APlayerStart>(GetWorld()))
     {
         const FVector P = Start->GetActorLocation();
-        if (!State || (P.X<0) != (State->Side==1)) continue;
+        if (!State || FMath::Abs(P.X)!=1650. || (P.X<0) != (State->Side==1)) continue;
         bool Free = true;
         for (auto* Pawn : TActorRange<AFrontPawn>(GetWorld()))
             if (FVector::DistSquared(P,Pawn->GetActorLocation()) < 150*150) Free=false;
@@ -95,9 +108,9 @@ AActor* AFrontMode::ChoosePlayerStart_Implementation(AController* Player)
     return Super::ChoosePlayerStart_Implementation(Player);
 }
 
-void AFrontState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const
+void AFrontState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-    Super::GetLifetimeReplicatedProps(Out);
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(AFrontState, Side);
 }
 
@@ -117,9 +130,9 @@ AFrontPawn::AFrontPawn()
     Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
-void AFrontPawn::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& Out) const
+void AFrontPawn::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {
-    Super::GetLifetimeReplicatedProps(Out);
+    Super::GetLifetimeReplicatedProps(OutLifetimeProps);
     DOREPLIFETIME(AFrontPawn, HP);
 }
 
@@ -153,6 +166,7 @@ void AFrontPawn::Fire_Implementation()
     auto* Target = Victim ? Victim->GetPlayerState<AFrontState>() : nullptr;
     if (!Target || Victim->HP<=0) return;
     Victim->HP = FrontRules::Hit(Victim->HP,Shooter->Side,Target->Side);
+    UE_LOG(LogTemp, Log, TEXT("Front hit team=%d hp=%d"), Target->Side, Victim->HP);
     if (Victim->HP) return;
     Shooter->SetScore(Shooter->GetScore()+1);
     TWeakObjectPtr<AController> Waiting(Victim->GetController());
@@ -176,4 +190,48 @@ void AFrontHUD::DrawHUD()
         State->GetScore(),Pawn ? Pawn->HP : 0),FLinearColor::Yellow,30,30);
     if (Pawn) DrawRect(FLinearColor::Red,Canvas->SizeX*.5f-2,Canvas->SizeY*.5f-2,4,4);
     else DrawText(TEXT("Waiting for next wave"),FLinearColor::White,30,60);
+}
+
+void AFrontPawn::BeginPlay()
+{
+    Super::BeginPlay();
+#if WITH_EDITOR
+    if (FParse::Param(FCommandLine::Get(), TEXT("FrontNetTest")))
+    {
+        FTimerHandle Probe;
+        GetWorldTimerManager().SetTimer(Probe, this, &AFrontPawn::CheckNetworkTest, 0.5f, true);
+    }
+#endif
+}
+
+void AFrontPawn::CheckNetworkTest()
+{
+#if WITH_EDITOR
+    auto* Self = GetPlayerState<AFrontState>();
+    if (!Self || !Self->Side || (!HasAuthority() && !IsLocallyControlled())) return;
+    for (auto* Other : TActorRange<AFrontPawn>(GetWorld()))
+    {
+        auto* Peer = Other->GetPlayerState<AFrontState>();
+        if (!Peer || !Peer->Side || Peer->Side == Self->Side) continue;
+        const FVector P = GetActorLocation();
+        const FVector Q = Other->GetActorLocation();
+        FHitResult Floor;
+        const bool Grounded = GetWorld()->LineTraceSingleByChannel(Floor, P, P-FVector(0,0,120),
+            ECC_Visibility, FCollisionQueryParams(NAME_None,false,this)) && FMath::Abs(Floor.ImpactPoint.Z)<1;
+        UE_LOG(LogTemp, Display, TEXT("NetProbe team=%d hp=%d score=%.0f peer=%d hp=%d score=%.0f floor=%d pos=%s time=%.2f"),
+            Self->Side, HP, Self->GetScore(), Peer->Side, Other->HP, Peer->GetScore(), int32(Grounded),
+            *P.ToString(), GetWorld()->GetTimeSeconds());
+        if (GetNetMode()==NM_Client && IsLocallyControlled() && Self->Side==1 && Self->GetScore()==0 && Grounded)
+        {
+            Controller->SetControlRotation((Q-GetPawnViewLocation()).Rotation());
+            // Send exactly four shots even if score replication lags.
+            if (TestShots < 4)
+            {
+                ++TestShots;
+                Fire();
+            }
+        }
+        break;
+    }
+#endif
 }

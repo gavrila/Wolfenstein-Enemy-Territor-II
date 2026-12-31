@@ -4,3 +4,10 @@ Intermediate/
 Saved/
 .vs/
 *.sln
+
+# Private source material and local experiments
+*.pk3
+*.bsp
+/Content/PrivateLocal/
+/Content/__ExternalActors__/PrivateLocal/
+/Content/__ExternalObjects__/PrivateLocal/

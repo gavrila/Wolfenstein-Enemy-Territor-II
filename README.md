@@ -1,8 +1,8 @@
 # Wolfenstein: Enemy Territor II
 
-An independent, unofficial World War II multiplayer FPS prototype built with C++ and Unreal Engine 5.5. Teams fight over objectives that change the routes available to both sides.
+An independent, unofficial World War II multiplayer FPS prototype written in C++ and targeting Unreal Engine 5.9. Teams fight over objectives that change the routes available to both sides.
 
-**Alpha 0.1 is in development.** The source includes a simple test arena, team assignment, server-side hit detection and wave respawns. The standalone rules tests have passed. Unreal builds and network play still need verification. No executable is available yet.
+**Alpha 0.1 is in development.** The source includes a simple test arena, team assignment, server-side hit detection and wave respawns. The standalone rules tests have passed. FrontEditor compiled on Windows with UE 5.9.0. Two Windows clients passed the local server test for team assignment, damage, scoring and respawn. No executable is available yet.
 
 [Build and test](BUILD.md) · [Roadmap](ROADMAP.md) · [Acceptance tests](PLAN.md) · [Classic maps](MAPS.md)
 

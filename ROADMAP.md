@@ -1,6 +1,6 @@
 # Development roadmap
 
-**Current milestone — 0.1.0.** The next step is to verify the Windows toolchain and compile FrontEditor. Follow the [build guide](BUILD.md). Check off gameplay features after they pass the [acceptance tests](PLAN.md).
+**Current milestone — 0.1.0.** The next step is to open the test arena and verify gameplay. Follow the [build guide](BUILD.md). Check off gameplay features after they pass the [acceptance tests](PLAN.md).
 
 **First playable match** — Verify Unreal Engine, compile the project, test movement, connect two players to one server and validate [Gold Rush](MAPS.md#gold-rush) as the first import test. Dedicated server testing starts in 0.1.0 and continues throughout development.
 
@@ -12,11 +12,12 @@
 - [x] Set up the C++ module and build targets
 - [x] Confirm Git is installed on the Windows development PC
 - [x] Run standalone C++ tests for teams, damage and respawn waves on Linux
-- [ ] Verify Visual Studio 2022, MSVC v143 and Windows SDK
-- [ ] Install and verify Unreal Engine 5.5.4
-- [ ] Clone the project on Windows
-- [ ] Compile FrontEditor and open the test arena
-- [ ] Test two teams, firing, scoring and respawn waves with two clients
+- [x] Verify Visual Studio 2022, MSVC v143 and Windows SDK
+- [x] Verify Unreal Engine 5.9 installation
+- [x] Clone the project on Windows
+- [x] Compile FrontEditor on Windows
+- [x] Open the test arena in game mode
+- [x] Test two teams, firing, scoring and respawn waves with two local Windows clients
 - [ ] Run the first [dedicated server tests](PLAN.md#dedicated-servers) on Linux and Windows
 
 ## 0.2.0 — Movement
